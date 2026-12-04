@@ -91,7 +91,7 @@ namespace DTAClient.Domain.Multiplayer
 
                 if (freeColors.Count == 0)
                 {
-                    // 10-player extension: more players than colors, so colors repeat.
+                    // Player-count extension: more players than colors, so colors repeat.
                     if (mpColors.Count == 0)
                         throw new Exception("Not enough colors are available for all players.".L10N("Client:Main:NotEnoughColors"));
 

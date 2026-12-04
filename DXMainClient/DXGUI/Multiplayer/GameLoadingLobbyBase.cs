@@ -1,5 +1,4 @@
 ﻿using ClientCore;
-using ClientCore;
 using ClientCore.Statistics;
 using ClientGUI;
 using DTAClient.Domain;
