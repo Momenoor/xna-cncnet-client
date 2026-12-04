@@ -27,7 +27,7 @@ namespace DTAClient.DXGUI.Multiplayer
     public class GameFiltersPanel : XNAPanel
     {
         private const int minPlayerCount = 2;
-        private const int maxPlayerCount = 8;
+        private const int maxPlayerCount = ProgramConstants.MAX_PLAYER_COUNT;
         private const int GAP = 12;
         private const int BOTTOM_PANEL_HEIGHT = 60;
 

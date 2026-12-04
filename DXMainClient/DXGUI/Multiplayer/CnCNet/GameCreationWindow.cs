@@ -82,7 +82,7 @@ namespace DTAClient.DXGUI.Multiplayer.CnCNet
             ddMaxPlayers.Name = nameof(ddMaxPlayers);
             ddMaxPlayers.ClientRectangle = new Rectangle(tbGameName.X, tbGameName.Bottom + 20,
                 tbGameName.Width, 21);
-            for (int i = 8; i > 1; i--)
+            for (int i = ProgramConstants.MAX_PLAYER_COUNT; i > 1; i--)
                 ddMaxPlayers.AddItem(i.ToString());
             ddMaxPlayers.SelectedIndex = 0;
 

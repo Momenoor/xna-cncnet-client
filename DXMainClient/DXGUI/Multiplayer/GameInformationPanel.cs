@@ -24,7 +24,7 @@ namespace DTAClient.DXGUI.Multiplayer
     /// </summary>
     public class GameInformationPanel : XNAPanel
     {
-        private const int MAX_PLAYERS = 8;
+        private const int MAX_PLAYERS = ProgramConstants.MAX_PLAYER_COUNT;
 
         public GameInformationPanel(WindowManager windowManager, MapLoader mapLoader, GameLobbyBase gameLobby = null)
             : base(windowManager)

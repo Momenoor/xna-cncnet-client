@@ -1,4 +1,5 @@
 ﻿using ClientCore;
+using ClientCore;
 using ClientCore.Statistics;
 using ClientGUI;
 using DTAClient.Domain;
@@ -99,16 +100,19 @@ namespace DTAClient.DXGUI.Multiplayer
             AddChild(lblDescription);
             AddChild(panelPlayers);
 
-            lblPlayerNames = new XNALabel[8];
-            for (int i = 0; i < 8; i++)
+            // Two columns of player names.
+            int rowsPerColumn = (ProgramConstants.MAX_PLAYER_COUNT + 1) / 2;
+            int rowStep = Math.Min(30, 120 / Math.Max(1, rowsPerColumn - 1));
+            lblPlayerNames = new XNALabel[ProgramConstants.MAX_PLAYER_COUNT];
+            for (int i = 0; i < ProgramConstants.MAX_PLAYER_COUNT; i++)
             {
                 XNALabel lblPlayerName = new XNALabel(WindowManager);
                 lblPlayerName.Name = nameof(lblPlayerName) + i;
 
-                if (i < 4)
-                    lblPlayerName.ClientRectangle = new Rectangle(9, 9 + 30 * i, 0, 0);
+                if (i < rowsPerColumn)
+                    lblPlayerName.ClientRectangle = new Rectangle(9, 9 + rowStep * i, 0, 0);
                 else
-                    lblPlayerName.ClientRectangle = new Rectangle(190, 9 + 30 * (i - 4), 0, 0);
+                    lblPlayerName.ClientRectangle = new Rectangle(190, 9 + rowStep * (i - rowsPerColumn), 0, 0);
 
                 lblPlayerName.Text = string.Format("Player {0}".L10N("Client:Main:PlayerX"), i) + " ";
                 panelPlayers.AddChild(lblPlayerName);
@@ -467,7 +471,7 @@ namespace DTAClient.DXGUI.Multiplayer
                 lblPlayerNames[i].Visible = true;
             }
 
-            for (int i = SGPlayers.Count; i < 8; i++)
+            for (int i = SGPlayers.Count; i < ProgramConstants.MAX_PLAYER_COUNT; i++)
             {
                 lblPlayerNames[i].Enabled = false;
                 lblPlayerNames[i].Visible = false;

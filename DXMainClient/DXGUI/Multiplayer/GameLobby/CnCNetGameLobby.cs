@@ -1443,7 +1443,7 @@ namespace DTAClient.DXGUI.Multiplayer.GameLobby
             if (start != 0 && GameModeMap?.AllowedStartingLocations.Contains(start) != true)
                 return;
 
-            if (team < 0 || team > 4)
+            if (team < 0 || team > ProgramConstants.TEAM_COUNT)
                 return;
 
             if (side != pInfo.SideId
@@ -1633,7 +1633,7 @@ namespace DTAClient.DXGUI.Multiplayer.GameLobby
                 if (start < 0 || start > MAX_PLAYER_COUNT)
                     return;
 
-                if (team < 0 || team > 4)
+                if (team < 0 || team > ProgramConstants.TEAM_COUNT)
                     return;
 
                 pInfo.TeamId = byteArray[0];

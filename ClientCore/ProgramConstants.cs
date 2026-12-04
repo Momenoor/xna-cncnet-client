@@ -24,6 +24,13 @@ namespace ClientCore
 
         public static event EventHandler PlayerNameChanged;
 
+        /// <summary>
+        /// Most players in one game (was 8; now 12). Needs a game spawner built for the same number
+        /// (yrpp-spawner SPAWNER_MAX_PLAYERS). Lobby rows, starting locations, filters, the
+        /// team/start mapping boxes and the saved-game lobby all follow this value.
+        /// </summary>
+        public const int MAX_PLAYER_COUNT = 12;
+
         public const string QRES_EXECUTABLE = "qres.dat";
 
         public const string CNCNET_PROTOCOL_REVISION = "B";
@@ -111,7 +118,14 @@ namespace ClientCore
             return "";
         }
 
-        public static readonly List<string> TEAMS = new List<string> { "A", "B", "C", "D" };
+        /// <summary>
+        /// Number of teams: enough for teams of two (was 4 teams for 8 players).
+        /// </summary>
+        public const int TEAM_COUNT = MAX_PLAYER_COUNT / 2;
+
+        /// <summary>Team names A, B, C, ... (TEAM_COUNT of them).</summary>
+        public static readonly List<string> TEAMS =
+            Enumerable.Range(0, TEAM_COUNT).Select(i => ((char)('A' + i)).ToString()).ToList();
 
         // Static fields might be initialized before the translation file is loaded. Change to readonly properties here.
         public static List<string> AI_PLAYER_NAMES => new List<string> { "Easy AI".L10N("Client:Main:EasyAIName"), "Medium AI".L10N("Client:Main:MediumAIName"), "Hard AI".L10N("Client:Main:HardAIName") };

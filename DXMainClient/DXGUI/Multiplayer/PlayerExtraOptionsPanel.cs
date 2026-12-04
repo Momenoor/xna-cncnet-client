@@ -1,4 +1,5 @@
 ﻿using System;
+using ClientCore;
 using System.Collections.Generic;
 using System.Linq;
 using ClientGUI;
@@ -12,7 +13,7 @@ namespace DTAClient.DXGUI.Multiplayer
 {
     public class PlayerExtraOptionsPanel : XNAPanel
     {
-        private const int maxStartCount = 8;
+        private const int maxStartCount = ProgramConstants.MAX_PLAYER_COUNT;
         private const int defaultX = 24;
         private const int defaultTeamStartMappingX = UIDesignConstants.EMPTY_SPACE_SIDES;
         private const int teamMappingPanelWidth = 50;
@@ -131,7 +132,8 @@ namespace DTAClient.DXGUI.Multiplayer
 
         private Rectangle GetTeamMappingPanelRectangle(int index)
         {
-            const int maxColumnCount = 2;
+            const int columnCount = 4; // the panel is 4 boxes wide
+            int maxColumnCount = (maxStartCount + columnCount - 1) / columnCount; // boxes per column (2 for 8 starts)
             const int mappingPanelDefaultX = 4;
             const int mappingPanelDefaultY = 0;
             if (index > 0 && index % maxColumnCount == 0) // need to start a new column

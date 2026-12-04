@@ -44,7 +44,7 @@ namespace DTAClient.DXGUI.Multiplayer.GameLobby
             public static implicit operator Rank(int value) => new Rank(value);
         }
 
-        protected const int MAX_PLAYER_COUNT = 8;
+        protected const int MAX_PLAYER_COUNT = ProgramConstants.MAX_PLAYER_COUNT;
         protected const int PLAYER_OPTION_VERTICAL_MARGIN = 12;
         protected const int PLAYER_OPTION_HORIZONTAL_MARGIN = 3;
         protected const int PLAYER_OPTION_CAPTION_Y = 6;
@@ -1926,7 +1926,7 @@ namespace DTAClient.DXGUI.Multiplayer.GameLobby
         /// <returns>The number of human player teams in the game.</returns>
         private int GetPvPTeamCount()
         {
-            int[] teamPlayerCounts = new int[4];
+            int[] teamPlayerCounts = new int[ProgramConstants.TEAM_COUNT];
             int playerTeamCount = 0;
 
             foreach (PlayerInfo pInfo in Players)
@@ -2182,7 +2182,7 @@ namespace DTAClient.DXGUI.Multiplayer.GameLobby
                 // TODO implement IniSection.RemoveKey in Rampastring.Tools, then
                 // remove implementation that depends on internal implementation
                 // of IniSection
-                for (int i = 0; i <= 7; i++)
+                for (int i = 0; i < MAX_PLAYER_COUNT; i++)
                 {
                     int index = waypointSection.Keys.FindIndex(k => !string.IsNullOrEmpty(k.Key) && k.Key == i.ToString());
                     if (index > -1)
@@ -2868,7 +2868,7 @@ namespace DTAClient.DXGUI.Multiplayer.GameLobby
                 return Rank.None;
 
             // These variables are used by both the skirmish and multiplayer code paths
-            int[] teamMemberCounts = new int[5];
+            int[] teamMemberCounts = new int[ProgramConstants.TEAM_COUNT + 1];
             int lowestEnemyAILevel = 2;
             int highestAllyAILevel = 0;
 
@@ -2941,7 +2941,7 @@ namespace DTAClient.DXGUI.Multiplayer.GameLobby
                 // as the human players' team
                 int allyCount = teamMemberCounts[localPlayer.TeamId];
 
-                for (int i = 1; i < 5; i++)
+                for (int i = 1; i <= ProgramConstants.TEAM_COUNT; i++)
                 {
                     if (i == localPlayer.TeamId)
                         continue;
@@ -2977,7 +2977,7 @@ namespace DTAClient.DXGUI.Multiplayer.GameLobby
                 // as the local player's team
                 int allyCount = teamMemberCounts[localPlayer.TeamId];
 
-                for (int i = 1; i < 5; i++)
+                for (int i = 1; i <= ProgramConstants.TEAM_COUNT; i++)
                 {
                     if (i == localPlayer.TeamId)
                         continue;
@@ -2991,7 +2991,7 @@ namespace DTAClient.DXGUI.Multiplayer.GameLobby
 
                 // Check that there is a team other than the players' team that is at least as large
                 bool pass = false;
-                for (int i = 1; i < 5; i++)
+                for (int i = 1; i <= ProgramConstants.TEAM_COUNT; i++)
                 {
                     if (i == localPlayer.TeamId)
                         continue;

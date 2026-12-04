@@ -90,7 +90,14 @@ namespace DTAClient.Domain.Multiplayer
                 // The player has selected Random for their color
 
                 if (freeColors.Count == 0)
-                    throw new Exception("Not enough colors are available for all players.".L10N("Client:Main:NotEnoughColors"));
+                {
+                    // 10-player extension: more players than colors, so colors repeat.
+                    if (mpColors.Count == 0)
+                        throw new Exception("Not enough colors are available for all players.".L10N("Client:Main:NotEnoughColors"));
+
+                    ColorIndex = mpColors[random.Next(0, mpColors.Count)].GameColorIndex;
+                    return;
+                }
 
                 int randomizedColorIndex = random.Next(0, freeColors.Count);
                 int actualColorId = freeColors[randomizedColorIndex];

@@ -1,4 +1,4 @@
-﻿using ClientCore;
+using ClientCore;
 
 using Rampastring.Tools;
 using System.Collections.Generic;
@@ -7,22 +7,35 @@ namespace DTAClient.Domain.Multiplayer
 {
     /// <summary>
     /// A helper class for setting up alliances in spawn.ini.
+    /// Works for any number of teams (<see cref="ProgramConstants.TEAM_COUNT"/>).
     /// </summary>
     public static class AllianceHolder
     {
+        private static readonly string[] AllyIndexNames =
+        {
+            "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight",
+            "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen"
+        };
+
         public static void WriteInfoToSpawnIni(
             List<PlayerInfo> players,
-            List<PlayerInfo> aiPlayers, 
+            List<PlayerInfo> aiPlayers,
             List<int> multiCmbIndexes,
             List<PlayerHouseInfo> playerHouseInfos,
             List<TeamStartMapping> teamStartMappings,
             IniFile spawnIni
         )
         {
-            List<int> team1MultiMemberIds = new List<int>();
-            List<int> team2MultiMemberIds = new List<int>();
-            List<int> team3MultiMemberIds = new List<int>();
-            List<int> team4MultiMemberIds = new List<int>();
+            // teamMultiMemberIds[teamId - 1] = Multi IDs of that team's members
+            var teamMultiMemberIds = new List<int>[ProgramConstants.TEAM_COUNT];
+            for (int i = 0; i < teamMultiMemberIds.Length; i++)
+                teamMultiMemberIds[i] = new List<int>();
+
+            void AddMember(int teamId, int multiId)
+            {
+                if (teamId > 0 && teamId <= teamMultiMemberIds.Length)
+                    teamMultiMemberIds[teamId - 1].Add(multiId);
+            }
 
             for (int pId = 0; pId < players.Count; pId++)
             {
@@ -31,24 +44,7 @@ namespace DTAClient.Domain.Multiplayer
                 if (teamId <= 0)
                     teamId = teamStartMappings?.Find(sa => sa.StartingWaypoint == phi.StartingWaypoint)?.TeamId ?? 0;
 
-                if (teamId > 0)
-                {
-                    switch (teamId)
-                    {
-                        case 1:
-                            team1MultiMemberIds.Add(multiCmbIndexes.FindIndex(c => c == pId) + 1);
-                            break;
-                        case 2:
-                            team2MultiMemberIds.Add(multiCmbIndexes.FindIndex(c => c == pId) + 1);
-                            break;
-                        case 3:
-                            team3MultiMemberIds.Add(multiCmbIndexes.FindIndex(c => c == pId) + 1);
-                            break;
-                        case 4:
-                            team4MultiMemberIds.Add(multiCmbIndexes.FindIndex(c => c == pId) + 1);
-                            break;
-                    }
-                }
+                AddMember(teamId, multiCmbIndexes.FindIndex(c => c == pId) + 1);
             }
 
             int multiId = multiCmbIndexes.Count + 1;
@@ -60,33 +56,12 @@ namespace DTAClient.Domain.Multiplayer
                 if (teamId <= 0)
                     teamId = teamStartMappings?.Find(sa => sa.StartingWaypoint == phi.StartingWaypoint)?.TeamId ?? 0;
 
-
-                if (teamId > 0)
-                {
-                    switch (teamId)
-                    {
-                        case 1:
-                            team1MultiMemberIds.Add(multiId);
-                            break;
-                        case 2:
-                            team2MultiMemberIds.Add(multiId);
-                            break;
-                        case 3:
-                            team3MultiMemberIds.Add(multiId);
-                            break;
-                        case 4:
-                            team4MultiMemberIds.Add(multiId);
-                            break;
-                    }
-                }
-
+                AddMember(teamId, multiId);
                 multiId++;
             }
 
-            WriteAlliances(team1MultiMemberIds, spawnIni);
-            WriteAlliances(team2MultiMemberIds, spawnIni);
-            WriteAlliances(team3MultiMemberIds, spawnIni);
-            WriteAlliances(team4MultiMemberIds, spawnIni);
+            foreach (List<int> members in teamMultiMemberIds)
+                WriteAlliances(members, spawnIni);
         }
 
         private static void WriteAlliances(List<int> teamHouseMemberIds, IniFile spawnIni)
@@ -118,23 +93,8 @@ namespace DTAClient.Domain.Multiplayer
             if (selfFound)
                 allyId = allyId - 1;
 
-            switch (allyId)
-            {
-                case 0:
-                    return "One";
-                case 1:
-                    return "Two";
-                case 2:
-                    return "Three";
-                case 3:
-                    return "Four";
-                case 4:
-                    return "Five";
-                case 5:
-                    return "Six";
-                case 6:
-                    return "Seven";
-            }
+            if (allyId >= 0 && allyId < AllyIndexNames.Length)
+                return AllyIndexNames[allyId];
 
             return "None" + allyId;
         }
